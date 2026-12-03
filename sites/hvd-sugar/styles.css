@@ -380,6 +380,25 @@ body {
 }
 
 .field textarea { resize: vertical; margin-bottom: 1.25rem; }
+.age-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.age-check input[type="checkbox"] {
+  margin-top: 0.2rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--coral);
+  flex: none;
+  cursor: pointer;
+}
+
 
 .toggle-group { display: flex; gap: 0.6rem; }
 

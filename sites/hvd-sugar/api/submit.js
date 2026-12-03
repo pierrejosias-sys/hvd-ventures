@@ -119,6 +119,7 @@ module.exports = async (req, res) => {
   if (!contact) return res.status(400).json({ ok: false, error: "Phone or email is required" });
   if (!SERVICES.includes(service)) return res.status(400).json({ ok: false, error: "Invalid service" });
   if (!TIMINGS.includes(timing)) return res.status(400).json({ ok: false, error: "Invalid timing" });
+  if (body.age_confirm !== true && body.age_confirm !== "yes") return res.status(400).json({ ok: false, error: "Please confirm you are 18 or older" });
 
   const submission = {
     name,
@@ -126,6 +127,7 @@ module.exports = async (req, res) => {
     service,
     timing,
     note,
+    ageConfirmed: true,
     source: "hvd-sugar",
     submittedAt: new Date().toISOString(),
   };

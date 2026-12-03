@@ -44,6 +44,7 @@
       styles: styles,
       level: (data.get("level") || "").toString().trim(),
       note: (data.get("note") || "").toString().trim(),
+      age_confirm: data.get("age_confirm") === "yes",
       source: "hvd-dance-studio"
     };
 
@@ -61,6 +62,10 @@
     }
     if (!payload.level) {
       setStatus("Please pick your experience level.", true);
+      return;
+    }
+    if (!payload.age_confirm) {
+      setStatus("Please confirm you're 18 or older, or a parent/guardian signing up your child.", true);
       return;
     }
 

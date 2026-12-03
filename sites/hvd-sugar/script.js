@@ -43,6 +43,7 @@
       service: (data.get("service") || "").toString().trim(),
       timing: (data.get("timing") || "").toString().trim(),
       note: (data.get("note") || "").toString().trim(),
+      age_confirm: data.get("age_confirm") === "yes",
       source: "hvd-sugar"
     };
 
@@ -60,6 +61,10 @@
     }
     if (!payload.timing) {
       setStatus("Please pick weekday or weekend.", true);
+      return;
+    }
+    if (!payload.age_confirm) {
+      setStatus("Please confirm you're 18 or older.", true);
       return;
     }
 

@@ -122,6 +122,7 @@ module.exports = async (req, res) => {
   if (!contact) return res.status(400).json({ ok: false, error: "Phone or email is required" });
   if (!styles.length) return res.status(400).json({ ok: false, error: "Pick at least one style" });
   if (!LEVELS.includes(level)) return res.status(400).json({ ok: false, error: "Invalid experience level" });
+  if (body.age_confirm !== true && body.age_confirm !== "yes") return res.status(400).json({ ok: false, error: "Please confirm you are 18 or older, or a parent/guardian signing up your child" });
 
   const submission = {
     name,
@@ -129,6 +130,7 @@ module.exports = async (req, res) => {
     styles,
     level,
     note,
+    ageConfirmed: true,
     source: "hvd-dance-studio",
     submittedAt: new Date().toISOString(),
   };
